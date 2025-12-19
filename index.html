@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorkConverter</title>
+     <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+  <h1>Сколько нужно работать, чтобы накопить</h1>
+
+  <section>
+    <label>Цена товара</label>
+    <input type="number" id="price">
+  </section>
+
+  <section>
+    <label>Тип оплаты труда</label>
+
+    <label><input type="radio" name="payType" value="hourly" checked> Почасовая</label>
+    <label><input type="radio" name="payType" value="fixed"> Фиксированная</label>
+    <label><input type="radio" name="payType" value="perOrder"> За заказ</label>
+  </section>
+
+<section id="hourlyAndFixedFields">
+    <label>Cтавка</label>
+    <input type="number" id="rate">
+
+    <div id="dayLengthSection">
+        <label>Длина рабочего дня</label>
+        <select id="workDayLength">
+            <option value="6">6 часов</option>
+            <option value="8" selected>8 часов</option>
+            <option value="12">12 часов</option>
+            <option value="custom">Другое</option>
+        </select>
+        <input type="number" id="customWorkDay" placeholder="Своя длина дня" hidden>
+    </div>
+
+    <div id="scheduleSection">
+        <label>График работы</label>
+        <select id="schedule">
+            <option value="2_2">2/2</option>
+            <option value="5_2" selected>5/2</option>
+            <option value="6_1">6/1</option>
+        </select>
+    </div>
+</section>
+
+  <section id="orderFields" hidden>
+    <label>Среднее число рабочих дней</label>
+    <input type="number" id="avgWorkingDays">
+
+    <label>Оплата за заказ</label>
+    <input type="number" id="pricePerOrder">
+  </section>
+
+  <section>
+    <div id="result"></div>
+    <div id="explanation"></div>
+  </section>
+
+  <button type="button" onclick="resetForm()">Сброс</button>
+
+</div>
+
+    <script src="main.js"></script>
+</body>
+</html>
